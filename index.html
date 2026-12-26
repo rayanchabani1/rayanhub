@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#020409">
-  <title>raw13g.github.io — PS4 Exploit Host</title>
+  <title>RAYANCHABANIHUN — PS4 Exploit Host</title>
   <style>
     :root {
       --bg-oled: #020409;
-      --bg-xmb-1: rgba(0, 112, 243, 0.18);
-      --bg-xmb-2: rgba(56, 189, 248, 0.10);
-      --glass-card: rgba(12, 18, 34, 0.88);
-      --glass-soft: rgba(18, 27, 48, 0.72);
+      --bg-xmb-1: rgba(0, 112, 243, 0.22);
+      --bg-xmb-2: rgba(56, 189, 248, 0.14);
+      --glass-card: rgba(11, 18, 35, 0.90);
+      --glass-soft: rgba(18, 28, 52, 0.78);
       --border-subtle: rgba(148, 197, 255, 0.18);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --highlight-top: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --highlight-top: rgba(255, 255, 255, 0.10);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --ps-blue: #0070f3;
@@ -23,8 +23,8 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --focus-ring: #38bdf8;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-md: 13px;
       --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
@@ -45,11 +45,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* خلفية OLED داكنة بنمط إضاءة XMB خفيف بدون backdrop-filter لتفادي تعليق متصفح PS4 */
     body {
       background-image:
-        radial-gradient(ellipse 80% 50% at 15% 0%, var(--bg-xmb-1), transparent 62%),
-        radial-gradient(ellipse 70% 45% at 88% 100%, var(--bg-xmb-2), transparent 65%);
+        radial-gradient(ellipse 85% 55% at 18% 0%, var(--bg-xmb-1), transparent 64%),
+        radial-gradient(ellipse 75% 50% at 88% 100%, var(--bg-xmb-2), transparent 66%);
       background-attachment: fixed;
     }
 
@@ -66,29 +65,27 @@
       padding: 20px 18px 36px;
     }
 
-    /* إطار التركيز عالي التباين للتنقل باليد (D-Pad) على التلفاز */
     a:focus,
     button:focus,
     a:focus-visible,
     button:focus-visible {
       outline: 3px solid var(--focus-ring);
       outline-offset: 4px;
-      box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.28), 0 10px 26px rgba(0, 112, 243, 0.35);
+      box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.30), 0 12px 28px rgba(0, 112, 243, 0.38);
     }
 
-    /* الشريط العلوي */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      background: var(--glass-card);
-      border: 1px solid var(--border-subtle);
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      background: linear-gradient(120deg, rgba(0, 112, 243, 0.16), var(--glass-card) 55%);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      box-shadow: inset 0 1px 0 var(--highlight-top), 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 var(--highlight-top), 0 16px 38px rgba(0, 0, 0, 0.68);
     }
 
     .brand {
@@ -98,29 +95,36 @@
       min-width: 0;
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      object-fit: contain;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 4px;
+    .crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(0, 112, 243, 0.35), rgba(56, 189, 248, 0.12));
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      letter-spacing: 0.5px;
       flex-shrink: 0;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       color: var(--text-main);
     }
 
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      margin: 3px 0 0;
+      font-size: 0.9rem;
+      color: var(--ps-cyan);
+      font-weight: 600;
     }
 
     .status-strip {
@@ -162,7 +166,73 @@
       box-shadow: 0 0 10px var(--danger);
     }
 
-    /* الشبكة الرئيسية للبطاقات */
+    /* لوحة الهوية الحصرية */
+    .duo-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .duo-banner {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .member-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--highlight-top);
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .member-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(0, 112, 243, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--ps-cyan);
+      white-space: nowrap;
+    }
+
+    .duo-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      align-self: center;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -187,7 +257,7 @@
     }
 
     .card-hero {
-      background: linear-gradient(145deg, rgba(0, 112, 243, 0.16), rgba(12, 18, 34, 0.92) 60%);
+      background: linear-gradient(145deg, rgba(0, 112, 243, 0.20), rgba(11, 18, 35, 0.94) 62%);
       border-color: var(--border-strong);
     }
 
@@ -222,7 +292,6 @@
       font-size: 0.96rem;
     }
 
-    /* الأزرار الكبيرة المخصصة لليد والتلفاز */
     .btn-primary {
       display: flex;
       align-items: center;
@@ -232,7 +301,7 @@
       min-height: 68px;
       padding: 16px 22px;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.5);
       background: linear-gradient(135deg, #0070f3, #0284c7);
       color: #ffffff;
       text-decoration: none;
@@ -248,15 +317,11 @@
       transform: translateY(-1px);
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
     .btn-sub {
       display: block;
       font-size: 0.85rem;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       margin-top: 2px;
     }
 
@@ -269,13 +334,12 @@
       padding: 0 10px;
       border-radius: 10px;
       background: rgba(2, 4, 9, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 0.9rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
-    /* شبكة أزرار البايلودات والأدوات */
     .tool-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -309,7 +373,7 @@
 
     .btn-tile:hover {
       border-color: var(--border-strong);
-      background: rgba(24, 36, 64, 0.85);
+      background: rgba(24, 36, 64, 0.88);
     }
 
     .tile-title {
@@ -323,7 +387,6 @@
       color: var(--text-muted);
     }
 
-    /* بطاقة التوافق والملاحظات */
     .info-list {
       list-style: none;
       margin: 0;
@@ -387,25 +450,19 @@
       margin-top: 22px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
 
-    <!-- الشريط العلوي -->
     <header class="topbar">
       <div class="brand">
-        <img
-          src="logo_raw.png"
-          alt="RAW Logo"
-          class="brand-logo"
-          onerror="this.style.display='none'"
-        >
+        <div class="crest" aria-hidden="true">RC</div>
         <div>
-          <h1 class="brand-title"><span class="ltr">raw13g.github.io</span></h1>
-          <p class="brand-sub">بوابة استغلال <span class="ltr">PS4 WebKit</span> — واجهة <span class="ltr">XMB OLED</span></p>
+          <h1 class="brand-title">منصة <span class="ltr">RAYANCHABANIHUN</span></h1>
+          <p class="brand-sub">بوابة استغلال <span class="ltr">PS4 WebKit</span> — نسخة ثنائية حصرية</p>
         </div>
       </div>
 
@@ -421,9 +478,28 @@
       </div>
     </header>
 
+    <section class="duo-banner" aria-label="الأعضاء المعتمدون">
+      <div class="member-card">
+        <div>
+          <div class="member-role">المشرف الرئيسي</div>
+          <div class="member-name">أنت</div>
+        </div>
+        <span class="member-tag">ACTIVE</span>
+      </div>
+
+      <div class="duo-link" aria-hidden="true">DUO</div>
+
+      <div class="member-card">
+        <div>
+          <div class="member-role">الشريك المعتمد</div>
+          <div class="member-name"><span class="ltr">rayanchabanihun</span></div>
+        </div>
+        <span class="member-tag">VERIFIED</span>
+      </div>
+    </section>
+
     <main class="grid">
 
-      <!-- 1. التشغيل الرئيسي -->
       <section class="card card-hero" aria-labelledby="sec-launch">
         <div class="card-header">
           <h2 class="card-title" id="sec-launch">التشغيل الرئيسي</h2>
@@ -445,7 +521,6 @@
         <div class="note-box" id="fw-warning" style="display: none;"></div>
       </section>
 
-      <!-- 2. البايلودات والأدوات -->
       <section class="card" aria-labelledby="sec-tools">
         <div class="card-header">
           <h2 class="card-title" id="sec-tools">البايلودات والأدوات</h2>
@@ -475,7 +550,6 @@
         </div>
       </section>
 
-      <!-- 3. الملاحظات والتوافق -->
       <section class="card card-wide" aria-labelledby="sec-compat">
         <div class="card-header">
           <h2 class="card-title" id="sec-compat">الملاحظات والتوافق</h2>
@@ -488,7 +562,7 @@
             <strong class="ltr" id="ua-fw">Unknown</strong>
           </li>
           <li class="info-item">
-            <span class="info-label">الملفات الأساسية في المستودع</span>
+            <span class="info-label">الملفات الأساسية في البيئة</span>
             <span class="ltr">jb.js · core.js · mem.js · int64.js · rpc_worker.js</span>
           </li>
           <li class="info-item">
@@ -513,7 +587,7 @@
     </main>
 
     <footer class="footer">
-      <span class="ltr">raw13g.github.io</span> — واجهة متوافقة مع متصفح <span class="ltr">PS4</span> بدون أي مكتبات خارجية
+      وصول خاص: أنت و<span class="ltr">rayanchabanihun</span> — واجهة <span class="ltr">PS4</span> بدون مكتبات خارجية
     </footer>
   </div>
 
@@ -537,7 +611,6 @@
       var launchTitle = document.getElementById("launch-title");
       var launchBtn = document.getElementById("launch-btn");
 
-      // إبراز حالة الفيرموير
       if (detectedFw && SUPPORTED[detectedFw]) {
         fwDot.className = "dot ok";
         fwStatusText.innerHTML = 'مدعوم: <span class="ltr">PS4 ' + detectedFw + "</span>";
@@ -567,14 +640,12 @@
           'لم يتم التعرف على <span class="ltr">PS4 User-Agent</span>. إذا كنت على جهاز <span class="ltr">PS4</span> يمكنك الضغط على الزر أعلاه لتشغيل <span class="ltr">jb.html</span>.';
       }
 
-      // تركيز تلقائي على زر التشغيل الرئيسي لتسهيل الضغط بـ X
       if (launchBtn && typeof launchBtn.focus === "function") {
         setTimeout(function () {
           try { launchBtn.focus(); } catch (e) {}
         }, 120);
       }
 
-      // مراقبة AppCache الخاص بمتصفح PS4
       var cacheDot = document.getElementById("cache-dot");
       var cacheText = document.getElementById("cache-status-text");
       var appCache = window.applicationCache;
@@ -626,7 +697,6 @@
         }, false);
       }
 
-      // أزرار الأدوات
       document.getElementById("btn-cache-update").addEventListener("click", function () {
         if (appCache && typeof appCache.update === "function") {
           try {

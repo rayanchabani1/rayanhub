@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#020409" />
-    <title>RAYANCHABANIHUN — GoldHUN</title>
+    <title>RAYANCHABANIHUN — gitHEN v1.2</title>
     <style>
       :root {
         --bg: #020409;
@@ -70,7 +70,6 @@
         vertical-align: middle;
       }
 
-      /* بطاقة التفعيل الرئيسية */
       #hero {
         position: fixed;
         top: 50%;
@@ -86,7 +85,6 @@
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 46px rgba(0, 0, 0, 0.72);
       }
 
-      /* حلقة الدوران الأصلية مدمجة مع القط */
       .cat-stage {
         position: relative;
         width: 112px;
@@ -153,9 +151,9 @@
       #msg {
         margin-top: 16px;
         text-align: center;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 700;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
         display: none;
       }
 
@@ -187,7 +185,6 @@
         color: var(--bad);
       }
 
-      /* ?log=1 -- سجل الخطوات الكامل */
       body.log #hero,
       body.log #spin,
       body.log #msg {
@@ -237,29 +234,21 @@
       <div class="cat-stage" aria-hidden="true">
         <div id="spin"></div>
         <div class="cat-ring">
-          <!-- شارة قط يركض وراء ذيله -->
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- مسار الذيل -->
             <path d="M26 62 C12 46, 22 20, 48 18 C72 16, 86 38, 76 62" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
-            <!-- جسم القط -->
             <ellipse cx="52" cy="64" rx="18" ry="12" fill="#e2e8f0" />
-            <!-- رأس القط -->
             <circle cx="34" cy="56" r="11" fill="#f8fafc" />
-            <!-- أذنان -->
             <polygon points="26,48 24,38 33,45" fill="#f8fafc" />
             <polygon points="35,45 42,38 42,48" fill="#f8fafc" />
-            <!-- عين -->
             <circle cx="30" cy="55" r="1.8" fill="#0f172a" />
-            <!-- قوائم أمامية وخلفية -->
             <path d="M36 72 L30 80" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
             <path d="M64 71 L74 77" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
-            <!-- بداية الذيل الملتف -->
             <path d="M68 62 C78 58, 82 48, 78 40" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </div>
       </div>
 
-      <h1 class="status-title">يتم تفعيل <span class="ltr">goldhun</span>...</h1>
+      <h1 class="status-title">يتم تفعيل <span class="ltr">gitHEN v1.2</span>...</h1>
       <p class="status-sub">يرجى الانتظار قليلاً حتى تكتمل العملية بنجاح</p>
 
       <div class="thanks-badge">
@@ -275,8 +264,30 @@
       <div id="out"></div>
     </div>
 
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search || "");
+        if (params.get("log") === "1") {
+          document.body.classList.add("log");
+        }
+        var outEl = document.getElementById("out");
+        var msgEl = document.getElementById("msg");
+        function appendErr(text) {
+          if (outEl) outEl.textContent += text + "\n";
+          if (msgEl) msgEl.textContent = text;
+          document.body.classList.add("fail");
+        }
+        window.addEventListener("error", function (e) {
+          appendErr("Error: " + (e.message || "script failed") + " @ " + (e.filename || "jb.js"));
+        });
+        window.addEventListener("unhandledrejection", function (e) {
+          appendErr("Promise error: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason)));
+        });
+      })();
+    </script>
+
     <script type="module">
-      import "./jb.js?v=19";
+      import "./jb.js?v=20";
     </script>
   </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#020409">
-  <title>RAYANCHABANIHUN — PS4 Exploit Host</title>
+  <title>gitHEN v1.2 — PS4 Exploit Host</title>
   <style>
     :root {
       --bg-oled: #020409;
@@ -166,7 +166,6 @@
       box-shadow: 0 0 10px var(--danger);
     }
 
-    /* لوحة الهوية الحصرية */
     .duo-banner {
       display: grid;
       grid-template-columns: 1fr;
@@ -459,10 +458,10 @@
 
     <header class="topbar">
       <div class="brand">
-        <div class="crest" aria-hidden="true">RC</div>
+        <div class="crest" aria-hidden="true">GH</div>
         <div>
-          <h1 class="brand-title">منصة <span class="ltr">RAYANCHABANIHUN</span></h1>
-          <p class="brand-sub">بوابة استغلال <span class="ltr">PS4 WebKit</span> — نسخة ثنائية حصرية</p>
+          <h1 class="brand-title">منصة <span class="ltr">gitHEN v1.2</span></h1>
+          <p class="brand-sub">بوابة استغلال <span class="ltr">PS4 WebKit</span> — متوافقة مع <span class="ltr">nexHEN</span></p>
         </div>
       </div>
 
@@ -491,10 +490,10 @@
 
       <div class="member-card">
         <div>
-          <div class="member-role">الشريك المعتمد</div>
-          <div class="member-name"><span class="ltr">rayanchabanihun</span></div>
+          <div class="member-role">المطور</div>
+          <div class="member-name"><span class="ltr">rayanchabani1</span></div>
         </div>
-        <span class="member-tag">VERIFIED</span>
+        <span class="member-tag">FORK</span>
       </div>
     </section>
 
@@ -503,16 +502,16 @@
       <section class="card card-hero" aria-labelledby="sec-launch">
         <div class="card-header">
           <h2 class="card-title" id="sec-launch">التشغيل الرئيسي</h2>
-          <span class="badge"><span class="ltr">jb.html</span></span>
+          <span class="badge"><span class="ltr">nexHEN / payload.bin</span></span>
         </div>
         <p class="hero-desc" id="launch-desc">
-          اضغط الزر أدناه (أو زر <span class="ltr">X</span> في يد التحكم) لبدء مسار الاستغلال وتحميل بيئة
-          <span class="ltr">HEN</span> عبر صفحة <span class="ltr">jb.html</span> دون تغيير أي مسارات.
+          اضغط الزر أدناه لبدء الاستغلال وتحميل <span class="ltr">payload.bin</span> الخاص بـ <span class="ltr">nexHEN</span>
+          عبر <span class="ltr">jb.html</span> دون إعادة تسمية الملف إلى <span class="ltr">goldhun.bin</span>.
         </p>
 
-        <a href="jb.html" class="btn-primary" id="launch-btn">
+        <a href="jb.html?payload=payload.bin" class="btn-primary" id="launch-btn">
           <div>
-            <span id="launch-title">تشغيل كسر الحماية (<span class="ltr">Jailbreak</span>)</span>
+            <span id="launch-title">تشغيل <span class="ltr">gitHEN v1.2</span> (<span class="ltr">payload.bin</span>)</span>
             <span class="btn-sub" id="launch-sub">الانتقال المباشر إلى <span class="ltr">jb.html</span></span>
           </div>
           <span class="key-hint" aria-hidden="true">✕</span>
@@ -528,14 +527,14 @@
         </div>
 
         <div class="tool-grid">
-          <a href="goldhen.bin" class="btn-tile">
-            <span class="tile-title">ملف <span class="ltr">GoldHEN</span></span>
-            <span class="tile-meta">المسار: <span class="ltr">goldhen.bin</span></span>
+          <a href="payload.bin" class="btn-tile">
+            <span class="tile-title">بايلود <span class="ltr">nexHEN</span></span>
+            <span class="tile-meta">المسار: <span class="ltr">payload.bin</span></span>
           </a>
 
-          <a href="payload2.bin" class="btn-tile">
-            <span class="tile-title">البايلود الافتراضي</span>
-            <span class="tile-meta">المسار: <span class="ltr">payload2.bin</span></span>
+          <a href="nexHEN-PS4.elf" class="btn-tile">
+            <span class="tile-title">ملف <span class="ltr">ELF</span> البديل</span>
+            <span class="tile-meta">للإرسال عبر منفذ <span class="ltr">9021</span></span>
           </a>
 
           <button type="button" class="btn-tile" id="btn-cache-update">
@@ -544,8 +543,8 @@
           </button>
 
           <button type="button" class="btn-tile" id="btn-reload">
-            <span class="tile-title">إعادة تحميل الصفحة</span>
-            <span class="tile-meta">تنشيط الذاكرة (<span class="ltr">Reload</span>)</span>
+            <span class="tile-title">إعادة تحميل نظيفة</span>
+            <span class="tile-meta">تجاوز الكاش (<span class="ltr">No-Cache</span>)</span>
           </button>
         </div>
       </section>
@@ -562,8 +561,8 @@
             <strong class="ltr" id="ua-fw">Unknown</strong>
           </li>
           <li class="info-item">
-            <span class="info-label">الملفات الأساسية في البيئة</span>
-            <span class="ltr">jb.js · core.js · mem.js · int64.js · rpc_worker.js</span>
+            <span class="info-label">المصدر الأساسي</span>
+            <span class="ltr">ItsJokerZz/nexHEN (GPL-3.0) · payload.bin + nexHEN-PS4.elf</span>
           </li>
           <li class="info-item">
             <span class="info-label">جداول الإزاحات والتصحيحات</span>
@@ -579,15 +578,15 @@
         </div>
 
         <div class="note-box">
-          تعمل صفحة <span class="ltr">jb.html</span> بشكل مستقل تماماً لتفادي تغيير توقيت الذاكرة (<span class="ltr">Heap Timing</span>).
-          بعد اكتمال التخزين المؤقت (<span class="ltr">Cached</span>) يمكنك فصل الإنترنت وتشغيل الاستضافة محلياً.
+          إذا استمر التعليق في <span class="ltr">jb.html</span>، تأكد أن الملف المرفوع في نفس مجلد الاستضافة هو <span class="ltr">payload.bin</span>
+          (وليس <span class="ltr">goldhun.bin</span>) وأن <span class="ltr">jb.html</span> يقرأ <span class="ltr">?payload=payload.bin</span> أو يرسل <span class="ltr">nexHEN-PS4.elf</span> إلى منفذ <span class="ltr">9021</span>.
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      وصول خاص: أنت و<span class="ltr">rayanchabanihun</span> — واجهة <span class="ltr">PS4</span> بدون مكتبات خارجية
+      <span class="ltr">gitHEN v1.2</span> — مشتق من <span class="ltr">nexHEN</span> بواسطة <span class="ltr">rayanchabani1</span>
     </footer>
   </div>
 
@@ -615,7 +614,7 @@
         fwDot.className = "dot ok";
         fwStatusText.innerHTML = 'مدعوم: <span class="ltr">PS4 ' + detectedFw + "</span>";
         uaFwEl.textContent = "PS4 " + detectedFw + " (Supported)";
-        launchTitle.innerHTML = 'تشغيل كسر الحماية (<span class="ltr">PS4 ' + detectedFw + "</span>)";
+        launchTitle.innerHTML = 'تشغيل <span class="ltr">gitHEN v1.2</span> (<span class="ltr">PS4 ' + detectedFw + "</span>)";
 
         var tags = document.querySelectorAll(".fw-tag");
         for (var i = 0; i < tags.length; i++) {
@@ -630,14 +629,14 @@
         fwWarning.style.display = "block";
         fwWarning.innerHTML =
           'الإصدار <span class="ltr">' + detectedFw +
-          '</span> غير موجود في جدول النواة الافتراضي (<span class="ltr">13.02 / 13.04 / 13.50 / 13.52</span>). يمكنك المتابعة على مسؤوليتك عبر <span class="ltr">jb.html</span>.';
+          '</span> غير موجود في جدول النواة الافتراضي (<span class="ltr">13.02 / 13.04 / 13.50 / 13.52</span>). يمكنك المتابعة عبر <span class="ltr">jb.html</span>.';
       } else {
         fwDot.className = "dot";
         fwStatusText.textContent = "النظام: غير معروف / متصفح عادي";
         uaFwEl.textContent = "Non-PS4 or Unknown UA";
         fwWarning.style.display = "block";
         fwWarning.innerHTML =
-          'لم يتم التعرف على <span class="ltr">PS4 User-Agent</span>. إذا كنت على جهاز <span class="ltr">PS4</span> يمكنك الضغط على الزر أعلاه لتشغيل <span class="ltr">jb.html</span>.';
+          'لم يتم التعرف على <span class="ltr">PS4 User-Agent</span>. على جهاز <span class="ltr">PS4</span> اضغط الزر أعلاه لتشغيل <span class="ltr">jb.html</span>.';
       }
 
       if (launchBtn && typeof launchBtn.focus === "function") {
@@ -710,7 +709,8 @@
       }, false);
 
       document.getElementById("btn-reload").addEventListener("click", function () {
-        window.location.reload();
+        var sep = window.location.href.indexOf("?") === -1 ? "?" : "&";
+        window.location.replace(window.location.href + sep + "v=" + Date.now());
       }, false);
     })();
   </script>
